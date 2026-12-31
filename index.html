@@ -1,0 +1,728 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1b">
+
+  <title>QUIZMASTER | Learn. Play. Level Up.</title>
+
+  <meta name="description" content="QUIZMASTER - An exciting learning and quiz platform for JSS and SSS students.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- APP LOADING / MAIN APP -->
+  <div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="brand">
+        <div class="brand-icon">Q</div>
+        <div>
+          <h2>QUIZ<span>MASTER</span></h2>
+          <small>LEARN. PLAY. LEVEL UP.</small>
+        </div>
+      </div>
+
+      <nav class="navigation">
+        <p class="nav-heading">MENU</p>
+
+        <button class="nav-item active" data-page="dashboard">
+          <span>⌂</span> Dashboard
+        </button>
+
+        <button class="nav-item" data-page="subjects">
+          <span>▦</span> Subjects
+        </button>
+
+        <button class="nav-item" data-page="random">
+          <span>⟳</span> Random Quiz
+        </button>
+
+        <button class="nav-item" data-page="challenge">
+          <span>⚡</span> Challenge Mode
+        </button>
+
+        <button class="nav-item" data-page="practice">
+          <span>▤</span> Exam Practice
+        </button>
+
+        <p class="nav-heading">YOUR PROGRESS</p>
+
+        <button class="nav-item" data-page="achievements">
+          <span>🏆</span> Achievements
+        </button>
+
+        <button class="nav-item" data-page="leaderboard">
+          <span>♛</span> Leaderboard
+        </button>
+
+        <button class="nav-item" data-page="wallet">
+          <span>🪙</span> My Coins
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-page="settings">
+          <span>⚙</span> Settings
+        </button>
+
+        <div class="sidebar-note">
+          <div class="note-icon">🚀</div>
+          <strong>Keep learning!</strong>
+          <p>Every question takes you one step further.</p>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+          ☰
+        </button>
+
+        <div class="breadcrumb">
+          <span>QUIZMASTER</span>
+          <span>/</span>
+          <strong id="pageTitle">Dashboard</strong>
+        </div>
+
+        <div class="topbar-actions">
+
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            ☀️
+          </button>
+
+          <div class="coin-display">
+            <span>🪙</span>
+            <strong id="coinBalance">100</strong>
+          </div>
+
+          <div class="profile-avatar" id="profileAvatar">
+            S
+          </div>
+
+        </div>
+
+      </header>
+
+      <!-- PAGE CONTENT -->
+      <div class="page-content">
+
+        <!-- DASHBOARD PAGE -->
+        <section class="page active" id="dashboardPage">
+
+          <div class="welcome-section">
+            <div>
+              <p class="eyebrow">YOUR LEARNING JOURNEY STARTS HERE</p>
+              <h1>Welcome back, <span id="welcomeName">Student</span> 👋</h1>
+              <p class="welcome-description">
+                Ready to challenge your brain and become a champion?
+              </p>
+            </div>
+
+            <button class="primary-button" id="startLearningBtn">
+              Start Learning →
+            </button>
+          </div>
+
+          <!-- STATISTICS -->
+          <div class="stats-grid">
+
+            <div class="stat-card">
+              <div class="stat-icon purple">🎯</div>
+              <div>
+                <p>Quizzes Completed</p>
+                <h2 id="quizCount">0</h2>
+                <small>Your learning journey</small>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon gold">🪙</div>
+              <div>
+                <p>Total Coins</p>
+                <h2 id="dashboardCoins">100</h2>
+                <small>Earn coins by playing</small>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon blue">⭐</div>
+              <div>
+                <p>Current Level</p>
+                <h2 id="playerLevel">Beginner</h2>
+                <small>Keep improving</small>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon green">🔥</div>
+              <div>
+                <p>Learning Streak</p>
+                <h2 id="streakCount">0 Days</h2>
+                <small>Keep your streak going</small>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- QUICK PLAY -->
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">LET'S GET STARTED</p>
+              <h2>Choose Your Game Mode</h2>
+            </div>
+            <span class="section-subtitle">Pick your next challenge</span>
+          </div>
+
+          <div class="modes-grid">
+
+            <button class="mode-card random-mode" data-page="random">
+              <div class="mode-icon">🎲</div>
+              <span class="mode-tag">POPULAR</span>
+              <h3>Random Quiz</h3>
+              <p>Questions from different subjects, all mixed together.</p>
+              <span class="mode-action">Play Now →</span>
+            </button>
+
+            <button class="mode-card subject-mode" data-page="subjects">
+              <div class="mode-icon">📚</div>
+              <h3>Subject Quiz</h3>
+              <p>Choose a subject and test what you know.</p>
+              <span class="mode-action">Explore Subjects →</span>
+            </button>
+
+            <button class="mode-card challenge-mode" data-page="challenge">
+              <div class="mode-icon">⚡</div>
+              <span class="mode-tag">HARD MODE</span>
+              <h3>Challenge Mode</h3>
+              <p>Take on tougher questions and push your knowledge.</p>
+              <span class="mode-action">Take Challenge →</span>
+            </button>
+
+            <button class="mode-card exam-mode" data-page="practice">
+              <div class="mode-icon">📝</div>
+              <h3>Exam Practice</h3>
+              <p>Prepare with school and examination-style questions.</p>
+              <span class="mode-action">Start Practice →</span>
+            </button>
+
+          </div>
+
+          <!-- SUBJECTS PREVIEW -->
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">EXPLORE AND LEARN</p>
+              <h2>Popular Subjects</h2>
+            </div>
+
+            <button class="text-button" data-page="subjects">
+              View All →
+            </button>
+          </div>
+
+          <div class="subjects-grid" id="dashboardSubjects">
+
+            <button class="subject-card" data-subject="Mathematics">
+              <span class="subject-icon">📐</span>
+              <strong>Mathematics</strong>
+              <small>Numbers & logic</small>
+            </button>
+
+            <button class="subject-card" data-subject="English">
+              <span class="subject-icon">📖</span>
+              <strong>English</strong>
+              <small>Language skills</small>
+            </button>
+
+            <button class="subject-card" data-subject="Chemistry">
+              <span class="subject-icon">🧪</span>
+              <strong>Chemistry</strong>
+              <small>Matter & reactions</small>
+            </button>
+
+            <button class="subject-card" data-subject="Physics">
+              <span class="subject-icon">⚛️</span>
+              <strong>Physics</strong>
+              <small>Science & energy</small>
+            </button>
+
+          </div>
+
+          <!-- DAILY MOTIVATION -->
+          <div class="motivation-card">
+            <div class="motivation-icon">💡</div>
+            <div>
+              <p class="eyebrow">DAILY MOTIVATION</p>
+              <h3>Knowledge is your superpower.</h3>
+              <p>Learn something new today. Your future self will thank you.</p>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- SUBJECTS PAGE -->
+        <section class="page" id="subjectsPage">
+
+          <div class="page-heading">
+            <p class="eyebrow">EXPLORE YOUR KNOWLEDGE</p>
+            <h1>Choose a Subject 📚</h1>
+            <p>Select a subject to begin your quiz.</p>
+          </div>
+
+          <div class="level-selector">
+            <label for="schoolLevel">Your school level:</label>
+            <select id="schoolLevel">
+              <option value="JSS">JSS</option>
+              <option value="SSS">SSS</option>
+            </select>
+          </div>
+
+          <div class="subjects-grid full-subjects-grid" id="allSubjects">
+
+            <button class="subject-card" data-subject="Mathematics">
+              <span class="subject-icon">📐</span>
+              <strong>Mathematics</strong>
+              <small>Numbers & logic</small>
+            </button>
+
+            <button class="subject-card" data-subject="English">
+              <span class="subject-icon">📖</span>
+              <strong>English</strong>
+              <small>Language skills</small>
+            </button>
+
+            <button class="subject-card" data-subject="Chemistry">
+              <span class="subject-icon">🧪</span>
+              <strong>Chemistry</strong>
+              <small>Matter & reactions</small>
+            </button>
+
+            <button class="subject-card" data-subject="Physics">
+              <span class="subject-icon">⚛️</span>
+              <strong>Physics</strong>
+              <small>Science & energy</small>
+            </button>
+
+            <button class="subject-card" data-subject="Biology">
+              <span class="subject-icon">🧬</span>
+              <strong>Biology</strong>
+              <small>Living organisms</small>
+            </button>
+
+            <button class="subject-card" data-subject="Geography">
+              <span class="subject-icon">🌍</span>
+              <strong>Geography</strong>
+              <small>Earth & environment</small>
+            </button>
+
+            <button class="subject-card" data-subject="Economics">
+              <span class="subject-icon">📊</span>
+              <strong>Economics</strong>
+              <small>Money & resources</small>
+            </button>
+
+            <button class="subject-card" data-subject="Government">
+              <span class="subject-icon">🏛️</span>
+              <strong>Government</strong>
+              <small>Politics & society</small>
+            </button>
+
+            <button class="subject-card" data-subject="Agricultural Science">
+              <span class="subject-icon">🌱</span>
+              <strong>Agricultural Science</strong>
+              <small>Farming & agriculture</small>
+            </button>
+
+            <button class="subject-card" data-subject="Computer Studies">
+              <span class="subject-icon">💻</span>
+              <strong>Computer Studies</strong>
+              <small>Technology & computing</small>
+            </button>
+
+            <button class="subject-card" data-subject="History">
+              <span class="subject-icon">📜</span>
+              <strong>History</strong>
+              <small>Past events</small>
+            </button>
+
+            <button class="subject-card" data-subject="Further Mathematics">
+              <span class="subject-icon">🔢</span>
+              <strong>Further Mathematics</strong>
+              <small>Advanced mathematics</small>
+            </button>
+
+          </div>
+
+        </section>
+
+        <!-- RANDOM QUIZ PAGE -->
+        <section class="page" id="randomPage">
+          <div class="page-heading">
+            <p class="eyebrow">MIX IT UP</p>
+            <h1>Random Quiz 🎲</h1>
+            <p>Test your knowledge across different subjects.</p>
+          </div>
+
+          <div class="setup-card">
+            <h2>Ready for a surprise?</h2>
+            <p>Questions will be selected from different subjects.</p>
+
+            <label for="randomDifficulty">Difficulty</label>
+            <select id="randomDifficulty">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+
+            <label for="randomQuestionCount">Number of questions</label>
+            <select id="randomQuestionCount">
+              <option value="5">5 Questions</option>
+              <option value="10" selected>10 Questions</option>
+              <option value="15">15 Questions</option>
+              <option value="20">20 Questions</option>
+            </select>
+
+            <button class="primary-button full-button" id="startRandomQuiz">
+              Start Random Quiz →
+            </button>
+          </div>
+        </section>
+
+        <!-- CHALLENGE PAGE -->
+        <section class="page" id="challengePage">
+          <div class="page-heading">
+            <p class="eyebrow">TEST YOUR LIMITS</p>
+            <h1>Challenge Mode ⚡</h1>
+            <p>Are you ready for a tougher test?</p>
+          </div>
+
+          <div class="challenge-banner">
+            <span class="challenge-symbol">⚡</span>
+            <h2>Think Fast. Answer Smart.</h2>
+            <p>Take on difficult questions and earn extra rewards.</p>
+            <button class="primary-button" id="startChallenge">
+              Accept Challenge →
+            </button>
+          </div>
+        </section>
+
+        <!-- EXAM PRACTICE PAGE -->
+        <section class="page" id="practicePage">
+          <div class="page-heading">
+            <p class="eyebrow">PREPARE FOR SUCCESS</p>
+            <h1>Exam Practice 📝</h1>
+            <p>Build confidence with school examination-style questions.</p>
+          </div>
+
+          <div class="setup-card">
+            <h2>Choose your level</h2>
+
+            <select id="examLevel">
+              <option value="JSS">Junior Secondary (JSS)</option>
+              <option value="SSS">Senior Secondary (SSS)</option>
+            </select>
+
+            <h3>Choose a subject</h3>
+
+            <select id="examSubject">
+              <option value="Mathematics">Mathematics</option>
+              <option value="English">English</option>
+              <option value="Biology">Biology</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Physics">Physics</option>
+            </select>
+
+            <button class="primary-button full-button" id="startExam">
+              Begin Exam Practice →
+            </button>
+          </div>
+        </section>
+
+        <!-- QUIZ PLAY AREA -->
+        <section class="page" id="quizPage">
+
+          <div class="quiz-header">
+            <button class="back-button" id="exitQuiz">← Exit Quiz</button>
+            <span id="quizSubjectLabel">Mathematics</span>
+            <span id="quizQuestionNumber">Question 1/10</span>
+          </div>
+
+          <div class="quiz-progress">
+            <div class="progress-track">
+              <div class="progress-fill" id="quizProgress"></div>
+            </div>
+          </div>
+
+          <div class="quiz-info">
+            <span id="quizDifficulty">MEDIUM</span>
+            <span id="quizTimer">⏱ 30s</span>
+          </div>
+
+          <div class="question-card">
+
+            <p class="eyebrow">YOUR QUESTION</p>
+
+            <h2 id="questionText">
+              Your question will appear here.
+            </h2>
+
+            <div class="answer-options" id="answerOptions">
+              <!-- Options will be inserted by JavaScript -->
+            </div>
+
+            <div class="answer-feedback" id="answerFeedback" aria-live="polite"></div>
+
+            <div class="quiz-tools">
+              <button class="hint-button" id="hintButton">
+                💡 Get Hint
+              </button>
+
+              <button class="hint-button" id="fiftyFiftyButton">
+                ✂️ 50/50
+              </button>
+
+              <button class="hint-button" id="skipButton">
+                ⏭ Skip
+              </button>
+            </div>
+
+            <div class="explanation-box" id="explanationBox" hidden>
+              <h3>📘 Explanation</h3>
+              <p id="explanationText"></p>
+            </div>
+
+            <button class="primary-button full-button" id="nextQuestion" disabled>
+              Next Question →
+            </button>
+
+          </div>
+
+        </section>
+
+        <!-- RESULTS PAGE -->
+        <section class="page" id="resultsPage">
+
+          <div class="results-card">
+            <div class="results-trophy">🏆</div>
+            <p class="eyebrow">QUIZ COMPLETED</p>
+            <h1>Well Done!</h1>
+            <p id="resultMessage">You've completed your quiz.</p>
+
+            <div class="score-circle">
+              <strong id="finalScore">0%</strong>
+              <span>Your Score</span>
+            </div>
+
+            <div class="results-stats">
+              <div>
+                <strong id="correctAnswers">0</strong>
+                <span>Correct</span>
+              </div>
+
+              <div>
+                <strong id="wrongAnswers">0</strong>
+                <span>Incorrect</span>
+              </div>
+
+              <div>
+                <strong id="earnedCoins">0</strong>
+                <span>Coins Earned</span>
+              </div>
+            </div>
+
+            <button class="primary-button full-button" id="playAgain">
+              Play Again →
+            </button>
+
+            <button class="secondary-button full-button" id="backDashboard">
+              Back to Dashboard
+            </button>
+          </div>
+
+        </section>
+
+        <!-- ACHIEVEMENTS PAGE -->
+        <section class="page" id="achievementsPage">
+          <div class="page-heading">
+            <p class="eyebrow">CELEBRATE YOUR PROGRESS</p>
+            <h1>Achievements 🏆</h1>
+            <p>Unlock achievements as you learn and play.</p>
+          </div>
+
+          <div class="achievements-grid" id="achievementsList">
+            <div class="achievement-card">
+              <span>🌟</span>
+              <h3>First Steps</h3>
+              <p>Complete your first quiz.</p>
+            </div>
+
+            <div class="achievement-card">
+              <span>🎯</span>
+              <h3>Perfect Score</h3>
+              <p>Answer every question correctly.</p>
+            </div>
+
+            <div class="achievement-card">
+              <span>🔥</span>
+              <h3>On Fire</h3>
+              <p>Keep learning consistently.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- LEADERBOARD PAGE -->
+        <section class="page" id="leaderboardPage">
+          <div class="page-heading">
+            <p class="eyebrow">THE COMPETITION</p>
+            <h1>Leaderboard 🏅</h1>
+            <p>See how you rank in your learning journey.</p>
+          </div>
+
+          <div class="leaderboard-card">
+            <div class="leaderboard-header">
+              <span>RANK</span>
+              <span>PLAYER</span>
+              <span>POINTS</span>
+            </div>
+
+            <div id="leaderboardList">
+              <p class="empty-state">
+                Your local leaderboard will appear here.
+              </p>
+            </div>
+          </div>
+
+          <p class="small-note">
+            This version uses locally saved progress. A shared online
+            leaderboard can be added when we connect a backend.
+          </p>
+        </section>
+
+        <!-- WALLET PAGE -->
+        <section class="page" id="walletPage">
+          <div class="page-heading">
+            <p class="eyebrow">YOUR REWARDS</p>
+            <h1>My Coin Wallet 🪙</h1>
+            <p>Earn coins by answering questions and completing quizzes.</p>
+          </div>
+
+          <div class="wallet-card">
+            <span>YOUR BALANCE</span>
+            <h1>🪙 <span id="walletBalance">100</span></h1>
+            <p>Use your coins to unlock helpful quiz hints.</p>
+          </div>
+
+          <h2 class="shop-heading">Hint Shop</h2>
+
+          <div class="shop-grid">
+
+            <div class="shop-item">
+              <span>💡</span>
+              <h3>Get a Clue</h3>
+              <p>Receive a helpful clue for a difficult question.</p>
+              <strong>🪙 20 Coins</strong>
+              <button class="shop-button" data-hint="clue">Purchase Hint</button>
+            </div>
+
+            <div class="shop-item">
+              <span>✂️</span>
+              <h3>50/50</h3>
+              <p>Remove two incorrect answer choices.</p>
+              <strong>🪙 30 Coins</strong>
+              <button class="shop-button" data-hint="fifty">Purchase Hint</button>
+            </div>
+
+            <div class="shop-item">
+              <span>⏱️</span>
+              <h3>Extra Time</h3>
+              <p>Receive extra time during a quiz.</p>
+              <strong>🪙 25 Coins</strong>
+              <button class="shop-button" data-hint="time">Purchase Hint</button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- SETTINGS PAGE -->
+        <section class="page" id="settingsPage">
+
+          <div class="page-heading">
+            <p class="eyebrow">PERSONALISE YOUR EXPERIENCE</p>
+            <h1>Settings ⚙️</h1>
+            <p>Manage your QUIZMASTER experience.</p>
+          </div>
+
+          <div class="settings-card">
+
+            <div class="setting-row">
+              <div>
+                <h3>Student Name</h3>
+                <p>Choose the name displayed on your dashboard.</p>
+              </div>
+
+              <input type="text" id="studentNameInput" placeholder="Enter your name" maxlength="20">
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <h3>School Level</h3>
+                <p>Select your current school level.</p>
+              </div>
+
+              <select id="settingsLevel">
+                <option value="JSS">JSS</option>
+                <option value="SSS">SSS</option>
+              </select>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <h3>Sound Effects</h3>
+                <p>Enable or disable game sounds.</p>
+              </div>
+
+              <input type="checkbox" id="soundToggle" checked>
+            </div>
+
+            <button class="primary-button" id="saveSettings">
+              Save Settings
+            </button>
+
+          </div>
+
+        </section>
+
+      </div>
+
+      <footer class="app-footer">
+        <p>© 2026 QUIZMASTER. Learn. Play. Level Up.</p>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <!-- NOTIFICATION AREA -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- JAVASCRIPT -->
+  <script src="script.js"></script>
+
+</body>
+</html>
